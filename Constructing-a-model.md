@@ -115,7 +115,7 @@ def GetObservedGivenHidden(self, observed_state):
 ```
 to return a multidimensional array `a` such that, `a[h1, h2, h3]` is the probability `P(z | h1, h2, h3)`.
  
-Such an array can be initialized as `a = np.zeros(self.observed_indices.field_sizes)`.
+Such an array can be initialized as `a = np.zeros(self.hidden_indices.field_sizes)`.
 
 ### Drawing an observation
 Finally, we need to explicitly specify how to draw an observation given a hidden state. This is done by implementing `DrawObservedGivenHidden(self, hidden_state, random_state)`, where `hidden_state` specifies the hidden state and `random_state` is a `np.random.RandomState` instance to be used for random draws to provide reproducibility. The function returns the drawn observed state. Example:
