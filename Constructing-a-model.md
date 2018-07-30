@@ -83,7 +83,7 @@ def SetObservedGivenHidden(self):
     for n_step in range(self.n_steps):
         self.SetObservedGivenHiddenSubmatrix(n_step, obs_given_hidden)
 ```
-This is somewhat silly as this creates a random distribution matrix, and also fixes the same matrix for each step, but this is a good template for the code.
+This creates a random distribution matrix, and also fixes the same matrix for each step, but this is a good template for the code.
 
 ## Additional methods to implement for general observations
 
