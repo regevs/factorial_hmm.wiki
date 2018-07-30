@@ -29,7 +29,7 @@ The signature is
 ```python
 SetTransitionMatricesTensor(self):
 ```
-This method calculates and saves the transition matrices of all the hidden Markov chains, per step. This is done by repeated calling to `SetTransitionSubmatrix(self, n_step, field, submatrix)`, where the matrix `submatrix` will be set to be the transition between the `n_step` and `n_step+1` steps of the Markov chains corresponding to `field`. It is highly recommended to use the named value for the field, e.g. `I.bit` (see above). Note that in the matrix, element (i,j) (i.e., row i, column j) is the transition probability from state j to state i.
+This method calculates and saves the transition matrices of all the hidden Markov chains, per step. This is done by repeated calling to `SetTransitionSubmatrix(self, n_step, field, submatrix)`, where the matrix `submatrix` will be set to be the transition between the `n_step` and `n_step+1` steps of the Markov chains corresponding to `field`. It is highly recommended to use the named value for the field, e.g. `I.bit` (see above). Note that in `submatrix`, element (i,j) (i.e., row i, column j) is the transition probability from state j to state i.
 
 An example:
 ```python
