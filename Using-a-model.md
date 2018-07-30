@@ -88,12 +88,12 @@ most_likely, back_pointers, lls = H.Viterbi(observed_states=X)
 Often we are not interested in the most likely sequence of hidden states, but rather we would like to sample from the posterior distribution over all sequence of hidden states, conditional on the observations. We can do this for any subsequence (subrange of steps), without the need for sampling the entire sequence.
 ```python
 alphas, betas, gammas, scaling_constants, log_likelihood = H.EStep(observed_states=X)
-Z = H.DrawFromPosterior(observed_states=X, alphas=alphas, betas=betas, scaling_constants=scaling_constants, start=0, end=None, random_seed=None)
+Y = H.DrawFromPosterior(observed_states=X, alphas=alphas, betas=betas, scaling_constants=scaling_constants, start=0, end=None, random_seed=None)
 ```
 Where:
 * `start` and `end` are the subrange we want to sample (`end` may be `None` to denote the end of the sequence).
 * You can set `random_seed` to a specific seed for reproducibility.
 
 This returns:
-* `Z` - the drawn sequence of hidden states
+* `Y` - the drawn sequence of hidden states
 
