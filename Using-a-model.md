@@ -54,7 +54,7 @@ alphas, betas, gammas, scaling_constants, log_likelihood = H.EStep(observed_stat
 collapsed_gammas = H.CollapseGammas(gammas, fields)
 ```
 where:
-* `fields` - A field or a list of fields to marginalize to, e.g. `[I.trit]`.
+* `fields` - A field or a list of fields to marginalize to, e.g. `[H.I.trit]`.
 * `collapsed_gammas` - a multidimensional array, where, e.g., `alphas[h2, t]` corresponds to the posterior probability of seeing the hidden state `(h2)` for the Markov chain for `I.trit` at step `t`, conditional on all observations
 
 ## Posterior pairwise marginal probability of a subset of Markov chains
