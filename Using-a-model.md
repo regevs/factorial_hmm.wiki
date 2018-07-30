@@ -25,7 +25,7 @@ alphas, scaling_constants, log_likelihood = H.Forward(observed_states=X)
 ```
 Returns:
 * `alphas` - a multidimensional array, where, e.g., `alphas[h1, h2, h3, t]` corresponds to the probability of seeing the hidden state `(h1, h2, h3)` at step `t`, conditional on `X1, ... Xt`.
-* `scaling_constants` - The corresponding scaling constants.
+* `scaling_constants` - The corresponding scaling constants. These are needed to compute the pairwise posterior probability xi (see below).
 * `log_likelihood` - The log-likelihood of the observations `X` given the model.
 
 ## The Forward-Backward algorithm (E-Step in EM)
@@ -65,7 +65,7 @@ xis = H.CalculateXis(observed_states=X, alphas=alphas, betas=betas, scaling_cons
 collapsed_xis = H.CollapseXis(xis, fields)
 ```
 where:
-* `fields` - A field or a list of fields to marginalize to, e.g. `[I.trit]`.
+* `fields` - A field or a list of fields to marginalize to, e.g. `[H.I.trit]`.
 * `collapsed_xis` -  multidimensional array, where, e.g., `xis[h2, g2, t]` corresponds to the posterior probability of seeing the pair of hidden states `(h2), (g2)` for the chain corresponding to `I.trit` at step `t` and `t+1`, conditional on all observations
 
 Since calculating the full posterior is computationally expensive, we show in our paper that if we want the posterior pairwise distribution for one field (or a subset), we can circumvent the full calculation and calculate the pairwise distribution for that field directly:
