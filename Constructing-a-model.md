@@ -35,12 +35,12 @@ An example:
 ```python
 def SetTransitionMatricesTensor(self):
     I = self.I
-    p = self.params['p']
+    p1 = self.params['p1']
     p2 = self.params['p2']
 
     for n in range(self.n_steps - 1):
-        self.SetTransitionSubmatrix(n, I.bit, [[1-p, p], [p, 1-p]])
-        self.SetTransitionSubmatrix(n, I.trit, [[1-p, p*(1-p2), 1/3], [p*p2, 1-p ,1/3], [p*(1-p2), p*p2, 1/3]])
+        self.SetTransitionSubmatrix(n, I.bit, [[1-p1, p1], [p1, 1-p1]])
+        self.SetTransitionSubmatrix(n, I.trit, [[1-p1, p1*(1-p2), 1/3], [p1*p2, 1-p1 ,1/3], [p1*(1-p2), p1*p2, 1/3]])
         self.SetTransitionSubmatrix(n, I.quit, np.identity(4))
 ```
 ### Setting the initial hidden state
@@ -94,8 +94,9 @@ Define the observed fields in addition to the hidden fields, e.g.:
 ```python
 class GaussianFactorialHMM(FactorialHMMGeneralObserved):
     hidden_indices = I = Indices([['bit_a', 2], ['bit_b', 2]])
-    observed_indices = J = ['height']
+    observed_indices = J = ['x1','x2']
 ```
+In the following, we focus on an example where the emission probabilities are Normal. For a hidden state _(h1,h2)_ (h1=1,2, h2=1,2), and for observe state _j_ (j=1,2), the observation is drawn from a Normal distribution with unit variance and mean _mu(h1,h2,j)+m_, where _mu(h1,h2,j)_ will be drawn at random during initiation, and _m_ is a parameter.
 
 ### Constructor
 In case you need to override the constructor to perform some initialization, this could be done, e.g.:
@@ -103,8 +104,9 @@ In case you need to override the constructor to perform some initialization, thi
 def __init__(self, params, n_steps, calculate_on_init=True):
     # Call base class constructor
     super().__init__(params, n_steps, calculate_on_init)
-    self.mus = ...        
-    self.rvs = ...
+    m = self.params['m']
+    # Draw means: one mean for each combination of hidden state and observation. Assume variance=1
+    self.mus = m + np.random.RandomState().rand(*(self.hidden_indices.field_sizes + [self.n_observed_states]))
 ```
 
 ### The distribution of the observed state conditional on the hidden state
