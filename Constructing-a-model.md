@@ -96,7 +96,7 @@ class GaussianFactorialHMM(FactorialHMMGeneralObserved):
     hidden_indices = I = Indices([['bit_a', 2], ['bit_b', 2]])
     observed_indices = J = ['x1','x2']
 ```
-In the following, we focus on an example where the emission probabilities are Normal. For a hidden state _(h1,h2)_ (h1=1,2, h2=1,2), and for observe state _j_ (j=1,2), the observation is drawn from a Normal distribution with unit variance and mean _mu(h1,h2,j)+m_, where _mu(h1,h2,j)_ will be drawn at random during initiation, and _m_ is a parameter.
+In the following, we focus on an example where the emission probabilities are Normal. For a hidden state `(h1,h2)` `(h1=1,2, h2=1,2)`, and for observe state `j` `(j=1,2)`, the observation is drawn from a Normal distribution with unit variance and mean `mu(h1,h2,j)+m`, where `mu(h1,h2,j)` will be drawn at random during initiation, and `m` is a parameter.
 
 ### Constructor
 In case you need to override the constructor to perform some initialization, this could be done, e.g.:
