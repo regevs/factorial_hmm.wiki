@@ -34,7 +34,7 @@ This runs both the forward and the backward algorithm, as follows:
 alphas, betas, gammas, scaling_constants, log_likelihood = H.EStep(observed_states=X)
 ```
 Returns:
-* `alphas`, `betas`, `scaling_constants` - the results of the forward-backward algorithm (see SI and Bishop).
+* `alphas`, `betas`, `scaling_constants` - the results of the forward-backward algorithm (see SI and Bishop). Note that the returned alpha and beta are scaled.
 * `log_likelihood` - The log-likelihood of the observations `X` given the model.
 * `gammas` - a multidimensional array, where, e.g., `alphas[h1, h2, h3, t]` corresponds to the posterior probability of seeing the hidden state `(h1, h2, h3)` at step `t`, conditional on all observations
 
