@@ -96,7 +96,7 @@ class GaussianFactorialHMM(FactorialHMMGeneralObserved):
     hidden_indices = I = Indices([['bit_a', 2], ['bit_b', 2]])
     observed_indices = J = ['x1','x2']
 ```
-In the following, we focus on an example where the emission probabilities are Normal. For a hidden state `(h1,h2)` `(h1=1,2, h2=1,2)`, and for observe state `j` `(j=1,2)`, the observation is drawn from a Normal distribution with unit variance and mean `mu(h1,h2,j)+m`, where `mu(h1,h2,j)` will be drawn at random during initiation, and `m` is a parameter.
+In the following, we focus on an example where the emission probabilities are Normal. For a hidden state `(h1,h2)` `(h1=1,2, h2=1,2)`, and for an observe state `j` `(j=1,2)`, the observation is drawn from a Normal distribution with unit variance and mean `mu(h1,h2,j)=r(h1,h2,j)+m`, where `r(h1,h2,j)` will be drawn at random during initiation (below), and `m` is a parameter.
 
 ### Constructor
 In case you need to override the constructor to perform some initialization, this could be done, e.g.:
@@ -105,23 +105,25 @@ def __init__(self, params, n_steps, calculate_on_init=True):
     # Call base class constructor
     super().__init__(params, n_steps, calculate_on_init)
     m = self.params['m']
-    # Draw means: one mean for each combination of hidden state and observation. Assume variance=1
+    # Draw means: one mean for each combination of hidden state and observation
     self.mus = m + np.random.RandomState().rand(*(self.hidden_indices.field_sizes + [self.n_observed_states]))
 ```
 
 ### The distribution of the observed state conditional on the hidden state
-In the general case, we cannot precalculate the conditional distribution. Therefore, we supply a function that given an observation `z`, calculates the conditional probability for each possible hidden state. More explicitly, 
-implement the method:
+Here, we specify the (joint) probability density function (PDF) of the observation(s) given the hidden states. We need to provide a function that, given an observation `z`, calculates the PDF of `z` for each possible hidden state. In the example, the two observations are independent, each drawn from a Normal distribution with mean `mu(h1,h2,j)` (where `h1,h2` are the hidden states and `j` is the index of the observation). Their joint PDF is the product of the Normal PDFs.
 ```python
+# The observed state will be a list of two observations: [x1,x2]
 def GetObservedGivenHidden(self, observed_state):
+    a = np.ones(self.hidden_indices.field_sizes)
+    for st in self.all_hidden_states:
+        a[tuple(st)] = np.prod(scipy.stats.norm(loc=self.mus[list(st)+[Ellipsis]]).pdf(observed_state))
+    return a
 ```
-to return a multidimensional array `a` such that, `a[h1, h2, h3]` is the probability `P(z | h1, h2, h3)`.
- 
-Such an array can be initialized as `a = np.zeros(self.hidden_indices.field_sizes)`.
+This returns a multidimensional array `a` such that, `a[h1, h2]` is the PDF `P(x1,x2 | h1, h2)`.
 
 ### Drawing an observation
-Finally, we need to explicitly specify how to draw an observation given a hidden state. This is done by implementing `DrawObservedGivenHidden(self, hidden_state, random_state)`, where `hidden_state` specifies the hidden state and `random_state` is a `np.random.RandomState` instance to be used for random draws to provide reproducibility. The function returns the drawn observed state. Example:
+Theoretically, once the emission probabilities (the joint PDF of the observations given all possible hidden states) have been specified (as above), we can automatically use the PDF to draw observations given the hidden states. However, this was not implemented, and the user must provide a function to draw observations given a hidden state. This is done by implementing `DrawObservedGivenHidden(self, hidden_state, random_state)`, where `hidden_state` specifies the hidden state and `random_state` is a `np.random.RandomState` instance to be used for random draws to provide reproducibility. The function returns the drawn observed state(s). In our example, for a hidden state `(h1,h2)`, we draw a pair of Normal variables with means `mu(h1,h2,1)` and `mu(h1,h2,2)`.
 ```python
 def DrawObservedGivenHidden(self, hidden_state, random_state):
-    return scipy.stats.norm(loc=self.mus[tuple(hidden_state)]).rvs(size=1, random_state=random_state)
+    return scipy.stats.norm(loc=self.mus[list(hidden_state)+[Ellipsis]]).rvs(size=len(self.observed_indices), random_state=random_state)
 ```
