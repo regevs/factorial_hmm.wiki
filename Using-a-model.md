@@ -18,7 +18,7 @@ You can set `random_seed` to a specific seed for reproducibility.
 The method `SimulateHiddenStates` simulates only the sequence of hidden states.
 
 ## The Forward algorithm
-We follow the alpha-beta forward-backward algorithm formulation, with scaling factors (see Bishop, and note the online errata). The Forward algorithm gives the probability of each hidden state conditional on the observations of all steps leading to it (inclusive). These are called _alphas_, and their corresponding _scaling factors_ are given as well. The sum of the last column of alphas is the log-likelihood of the observations given the model.
+We follow the alpha-beta forward-backward algorithm formulation, with scaling factors (see Bishop, and note the online errata). The Forward algorithm gives the probability of each hidden state conditional on the observations of all steps leading to it (inclusive). These are called _alphas_, and their corresponding _scaling factors_ are given as well. The product of all elements of _scaling_factors_ equals the likelihood of the observations given the model.
 
 ```python
 alphas, scaling_constants, log_likelihood = H.Forward(observed_states=X)
