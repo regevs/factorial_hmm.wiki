@@ -45,8 +45,3 @@ X = H.Simulate()
 
 See [[here|Using-a-model]] for the full details.
 
-# Additional issues
-
-### EM
-
-Something about how to write an M-step using `CalculateAndCollapseXis`.
