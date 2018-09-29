@@ -1,7 +1,17 @@
 This page details how to create your own models.
 
-## Constructor, fields and parameters to the model
-You do not need to implement the constructor. Its signature is:
+## Defining the HMM subclass and the constructor
+
+The first step is to define a subclass for the desired factorial HMM. The first item to set in the class definition is the names of the hidden Markov chains and their sizes. This is done as in this example:
+
+```python
+class MyFactorialHMM(FactorialHMMParentClass):
+    hidden_indices = I = Indices([['bit', 2], ['trit', 3], ['quit', 4]])
+```
+
+The parent class `FactorialHMMParentClass` must be either `FactorialHMMDiscreteObserved` or `FactorialHMMGeneralObserved`, depending on whether the observations are discrete or continuous, respectively. Most of the methods to implement are common to both types of HMMs, but some are type-specific (see below). The variable `hidden_indices` contains the names and sizes of the Markov chains. In the above example, we defined a factorial HMM with three Markov chains, with 2, 3 and 4 states, respectively. The `Indices` class assigns sequential indices to the fields by order of appearance, so that later in the code, they can be referred to as, e.g. `self.I.trit`.
+
+The signature of the constructor is:
 ```python
 def __init__(self, params, n_steps, calculate_on_init=True):
 ```
@@ -9,15 +19,6 @@ where:
 * `params` - this is an object saved as `self.params` but is not used internally. This is convenient when implementing your own methods.
 * `n_steps` - the number of steps (e.g., the number of observations)
 * `calculate_on_init` - set to False if you want to perform the model building explicitly yourself. (You probably don't.)
-
-In addition, you need to name and define the hidden Markov chains and their size. This is done, by adding a line like this to the class definition:
-
-```python
-class MyFactorialHMM(FactorialHMMParentClass):
-    hidden_indices = I = Indices([['bit', 2], ['trit', 3], ['quit', 4]])
-```
-
-The parent class `FactorialHMMParentClass` must be either `FactorialHMMDiscreteObserved` or `FactorialHMMGeneralObserved`, depending on whether the observations are discrete or continuous, respectively. Most of the methods to implement are common to both types of HMMs, but some are type-specific (see below). The above example defines a factorial HMM with three Markov chains: with 2, 3 and 4 states, respectively. The `Indices` class assigns sequential indices to the fields by order of appearance, so that later in the code, they can be referred to as, e.g. `self.I.trit`.
 
 ## Methods to implement in all models
 
