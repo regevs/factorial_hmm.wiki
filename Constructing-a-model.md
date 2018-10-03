@@ -2,7 +2,7 @@ This page details how to create your own models.
 
 ## Defining the HMM subclass and the constructor
 
-The first step is to define a subclass for the desired factorial HMM. The first item to set in the class definition is the names of the hidden Markov chains and their sizes. This is done as in this example:
+The first step is to define a subclass for the desired factorial HMM. First, set a member variable describing the names of the hidden Markov chains and their sizes. This is done as in this example:
 
 ```python
 class MyFactorialHMM(FactorialHMMParentClass):
