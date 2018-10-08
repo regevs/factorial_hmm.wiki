@@ -69,7 +69,7 @@ class MyFactorialHMM(FactorialHMMDiscreteObserved):
 ```
 
 ### The distribution of the observed state conditional on the hidden state
-The missing ingredient is specifying the distribution of the observed state conditional on the hidden state. This no longer decomposes to different chains. This is done by repeated calls to `SetObservedGivenHiddenSubmatrix`, with signature `SetObservedGivenHiddenSubmatrix(self, n_step, obs_given_hidden)`. Here, `n_step` is the step for this distribution (that is, the model supports nonhomogenous conditional distributions), and `obs_given_hidden` is a multivariate array, defined as follows. The first indices correspond to the observed substates, and then indices correspond to the hidden substates. For example, the entry `obs_given_hidden[o1, o2, o3, h1, h2, h3]` corresponds to the probability `Pr(o1, o2, o3 | h1, h2, h3)`. The full construction, for example, can be:
+The missing ingredient is specifying the distribution of the observed state conditional on the hidden state. This no longer decomposes to different chains. This is done by repeated calls to `SetObservedGivenHiddenSubmatrix`, with signature `SetObservedGivenHiddenSubmatrix(self, n_step, obs_given_hidden)`. Here, `n_step` is the step for this distribution (that is, the model supports nonhomogenous conditional distributions), and `obs_given_hidden` is a multivariate array, defined as follows. The first indices correspond to the observed substates, and then indices correspond to the hidden substates. For example, the entry `obs_given_hidden[h1, h2, h3, o1, o2, o3]` corresponds to the probability `Pr(o1, o2, o3 | h1, h2, h3)`. The full construction, for example, can be:
 
 ```python
 def SetObservedGivenHidden(self):
@@ -79,7 +79,7 @@ def SetObservedGivenHidden(self):
     for st in self.all_hidden_states:
         R = random_state.rand(*self.observed_indices.field_sizes)
         R /= R.sum()
-        obs_given_hidden[[Ellipsis] + list(st)] = R
+        obs_given_hidden[list(st) + [Ellipsis]] = R
 
     for n_step in range(self.n_steps):
         self.SetObservedGivenHiddenSubmatrix(n_step, obs_given_hidden)
