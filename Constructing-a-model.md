@@ -69,11 +69,11 @@ class MyFactorialHMM(FactorialHMMDiscreteObserved):
 ```
 
 ### The distribution of the observed state conditional on the hidden state
-The missing ingredient is specifying the distribution of the observed state conditional on the hidden state. This no longer decomposes to different chains. This is done by repeated calls to `SetObservedGivenHiddenSubmatrix`, with signature `SetObservedGivenHiddenSubmatrix(self, n_step, obs_given_hidden)`. Here, `n_step` is the step for this distribution (that is, the model supports nonhomogenous conditional distributions), and `obs_given_hidden` is a multivariate array, defined as follows. The first indices correspond to the observed substates, and then indices correspond to the hidden substates. For example, the entry `obs_given_hidden[h1, h2, h3, o1, o2, o3]` corresponds to the probability `Pr(o1, o2, o3 | h1, h2, h3)`. The full construction, for example, can be:
+The missing ingredient is specifying the distribution of the observed state conditional on the hidden state. This no longer decomposes to different chains. This is done by repeated calls to `SetObservedGivenHiddenSubmatrix`, with signature `SetObservedGivenHiddenSubmatrix(self, n_step, obs_given_hidden)`. Here, `n_step` is the step for this distribution (that is, the model supports nonhomogenous conditional distributions), and `obs_given_hidden` is a multivariate array, defined as follows. The first indices correspond to the hidden substates, and then indices correspond to observations. For example, the entry `obs_given_hidden[h1, h2, h3, o1, o2, o3]` corresponds to the probability `Pr(o1, o2, o3 | h1, h2, h3)`. The full construction, for example, can be:
 
 ```python
 def SetObservedGivenHidden(self):
-    obs_given_hidden = np.ones(self.observed_indices.field_sizes + self.hidden_indices.field_sizes)
+    obs_given_hidden = np.ones(self.hidden_indices.field_sizes + self.observed_indices.field_sizes)
 
     random_state = np.random.RandomState(0)
     for st in self.all_hidden_states:
