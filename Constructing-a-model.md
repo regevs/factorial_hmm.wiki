@@ -136,7 +136,7 @@ To allow users with relatively little experience to get started with the package
 
 The class is called `FullDiscreteFactorialHMM`. Its constructor is:
 ```python
-def __init__(self, params, n_steps):
+def __init__(self, params, n_steps,calculate_on_init=True):
 ```
 where:
 * `params` - this is a dictionary that contains the parameters of the HMM (see below).
