@@ -130,6 +130,7 @@ def DrawObservedGivenHidden(self, hidden_state, random_state):
 ```
 ## A class implementing a simple Factorial HMM
 To allow users with relatively little experience to get started with the package, we also implemented a class for Factorial HMMs that have the following simplifying assumptions:
-1. The state space is of the same size for all sub-chains
-2. The transition probabilities are the same for all time steps
-The class is called 
+1. The state space is of the same size for all sub-chains.
+2. The transition probabilities are the same for all time steps.
+3. Observations are discrete.
+The class is called `FullDiscreteFactorialHMM`. Its constructor is:
