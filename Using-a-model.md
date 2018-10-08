@@ -97,3 +97,25 @@ Where:
 This returns:
 * `Y` - the drawn sequence of hidden states
 
+## Using the simple discrete HMM
+
+Our package also includes the class `FullDiscreteFactorialHMM`, which implements a special case of a discrete-observation HMM under some simplifying assumptions on the parameters (see [Constructing a model](https://github.com/regevs/factorial_hmm/wiki/Constructing-a-model). To use the model, an object need to be created, as follows:
+```python
+F = MyFullDiscreteFactorialHMM(n_steps=100)
+```
+where the class `MyFullDiscreteFactorialHMM` was defined see [here](https://github.com/regevs/factorial_hmm/wiki/Constructing-a-model). All HMM operations are available for this class, exactly as the standard discrete HMM. For example, to simulate from the model,
+```python
+Z,X = F.Simulate()
+```
+The key additional property of this class is that it also provides a complete implementation of the EM algorithm. This can be run as:
+```python
+R = F.EM(X, likelihood_precision=0.1, n_iterations=1000, verbose=True, print_every=1, random_seed=None)
+```
+where
+* `X`: a sequence of observations.
+* `n_iterations`: the maximum number of iterations to run the algorithm
+* `likelihood_precision`: the magnitude of improvement in the log-likelihood at which point the algorithm stops.
+* `verbose`: print the log-likelihood at each iteration
+* `print_every`: print the log-likelihood every desired number of iterations
+
+The function returns an object of the same class `FullDiscreteFactorialHMM`, where the object's variables contain the inferred HMM parameters. For example, the inferred initial state probabilities can be obtained as `R.initial_hidden_state_tensor`, the inferred transition probabilities as `R.transition_matrices_tensor[0]` (the index 0 is to time step 0, but it could have been any other time step), and the inferred emission probabilities as `R.obs_given_hidden[0]`.
