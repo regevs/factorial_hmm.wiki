@@ -140,7 +140,7 @@ def __init__(self, params, n_steps,calculate_on_init=True):
 ```
 where:
 * `params` - this is a dictionary that contains the parameters of the HMM (see below).
-* `n_steps` - the number of steps (e.g., the number of observations)
+* `n_steps` and `calculate_on_init` are as above.
 
 The HMM parameters to be set are as follows:
 * `hidden_alphabet_size`: The number of states per chain (K)
