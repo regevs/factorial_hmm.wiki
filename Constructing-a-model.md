@@ -151,3 +151,36 @@ The HMM parameters to be set are as follows:
 * `transition_matrices`: The transition probability matrices
 * `obs_given_hidden`: The matrices for the emission probabilities
 
+To illustrate this class, consider the following example.
+```python
+random_state = np.random.RandomState(0)
+def MyFullDiscreteFactorialHMM(n_steps):
+    K = 2
+    M = 4
+    D = 3
+    params = {
+        'hidden_alphabet_size': K,
+        'n_hidden_chains': M,
+        'observed_alphabet_size': D,
+        'n_observed_chains': 1,
+    }
+
+    params['initial_hidden_state'] = np.zeros((M, K))   
+    params['transition_matrices'] = np.zeros((M, K, K)) 
+    params['obs_given_hidden'] = np.zeros([K] * M + [D])
+
+    for i in range(M):
+        p1,p2 = random_state.rand(2)
+        # An example of a 2x2 general transition matrix
+        params['transition_matrices'][i, :, :] =  [[1-p1, p2], [p1, 1-p2]]
+        # Uniform initial probabilities        
+        params['initial_hidden_state'][i, :] = [1/K] * K
+    
+    for st in itertools.product(*[range(K)] * M):
+        R = random_state.rand(D)
+        R /= R.sum()
+        # In this example, random emission probabilities
+        params['obs_given_hidden'][list(st) + [Ellipsis]] = R
+
+    return FullDiscreteFactorialHMM(params=params, n_steps=n_steps, calculate_on_init=True)
+```
