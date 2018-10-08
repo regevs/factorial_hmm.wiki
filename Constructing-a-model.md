@@ -128,3 +128,8 @@ Theoretically, once the emission probabilities (the joint PDF of the observation
 def DrawObservedGivenHidden(self, hidden_state, random_state):
     return scipy.stats.norm(loc=self.mus[list(hidden_state)+[Ellipsis]]).rvs(size=len(self.observed_indices), random_state=random_state)
 ```
+## A class implementing a simple Factorial HMM
+To allow users with relatively little experience to get started with the package, we also implemented a class for Factorial HMMs that have the following simplifying assumptions:
+1. The state space is of the same size for all sub-chains
+2. The transition probabilities are the same for all time steps
+The class is called 
