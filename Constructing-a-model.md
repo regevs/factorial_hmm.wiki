@@ -133,4 +133,21 @@ To allow users with relatively little experience to get started with the package
 1. The state space is of the same size for all sub-chains.
 2. The transition probabilities are the same for all time steps.
 3. Observations are discrete.
+
 The class is called `FullDiscreteFactorialHMM`. Its constructor is:
+```python
+def __init__(self, params, n_steps):
+```
+where:
+* `params` - this is a dictionary that contains the parameters of the HMM (see below).
+* `n_steps` - the number of steps (e.g., the number of observations)
+
+The HMM parameters to be set are as follows:
+* `hidden_alphabet_size`: The number of states per chain (K)
+* `n_hidden_chains`: The number of chains (M)
+* `observed_alphabet_size`: The alphabet size of the observations
+* `n_observed_chains`: The dimension of the observations
+* `initial_hidden_state`: The distribution of the initial states
+* `transition_matrices`: The transition probability matrices
+* `obs_given_hidden`: The matrices for the emission probabilities
+
