@@ -99,11 +99,11 @@ This returns:
 
 ## Using the simple discrete HMM
 
-Our package also includes the class `FullDiscreteFactorialHMM`, which implements a special case of a discrete-observation HMM under some simplifying assumptions on the parameters (see [Constructing a model](https://github.com/regevs/factorial_hmm/wiki/Constructing-a-model)). To use the model, an object need to be created, as follows:
+Our package also includes the class `FullDiscreteFactorialHMM`, which implements a special case of a discrete-observation HMM under some simplifying assumptions on the parameters (see [Constructing a model](https://github.com/regevs/factorial_hmm/wiki/Constructing-a-model#a-class-implementing-a-simple-factorial-hmm)). To use the model, an object need to be created, as follows:
 ```python
 F = MyFullDiscreteFactorialHMM(n_steps=100)
 ```
-where the class `MyFullDiscreteFactorialHMM` was defined [here](https://github.com/regevs/factorial_hmm/wiki/Constructing-a-model). All HMM operations are available for this class, exactly as for the standard discrete HMM. For example, to simulate from the model,
+where the class `MyFullDiscreteFactorialHMM` was defined [here](https://github.com/regevs/factorial_hmm/wiki/Constructing-a-model#a-class-implementing-a-simple-factorial-hmm). All HMM operations are available for this class, exactly as for the standard discrete HMM. For example, to simulate from the model,
 ```python
 Z,X = F.Simulate()
 ```
