@@ -114,18 +114,18 @@ def __init__(self, params, n_steps, calculate_on_init=True):
 Here, we specify the (joint) probability density function (PDF) of the observation(s) given the hidden states. We need to provide a function that, given an observation `z`, calculates the PDF of `z` for each possible hidden state. In the example, the two observations are independent, each drawn from a Normal distribution with mean `mu(h1,h2,j)` (where `h1,h2` are the hidden states and `j` is the index of the observation). Their joint PDF is the product of the Normal PDFs.
 ```python
 # The observed state will be a list of two observations: [x1,x2]
-def GetObservedGivenHidden(self, observed_state):
+def GetObservedGivenHidden(self, observed_state, n_step):
     a = np.ones(self.hidden_indices.field_sizes)
     for st in self.all_hidden_states:
         a[tuple(st)] = np.prod(scipy.stats.norm(loc=self.mus[list(st)+[Ellipsis]]).pdf(observed_state))
     return a
 ```
-This returns a multidimensional array `a` such that, `a[h1, h2]` is the PDF `P(x1,x2 | h1, h2)`.
+This returns a multidimensional array `a` such that, `a[h1, h2]` is the PDF `P(x1,x2 | h1, h2)`. In this example, the emission probability is the same at all time steps, but they can be made different by using the `n_step` argument.
 
 ### Drawing an observation
 Theoretically, once the emission probabilities (the joint PDF of the observations given all possible hidden states) have been specified (as above), we can automatically use the PDF to draw observations given the hidden states. However, this was not implemented, and the user must provide a function to draw observations given a hidden state. This is done by implementing `DrawObservedGivenHidden(self, hidden_state, random_state)`, where `hidden_state` specifies the hidden state and `random_state` is a `np.random.RandomState` instance to be used for random draws to provide reproducibility. The function returns the drawn observed state(s). In our example, for a hidden state `(h1,h2)`, we draw a pair of Normal variables with means `mu(h1,h2,1)` and `mu(h1,h2,2)`.
 ```python
-def DrawObservedGivenHidden(self, hidden_state, random_state):
+def DrawObservedGivenHidden(self, hidden_state, n_step, random_state):
     return scipy.stats.norm(loc=self.mus[list(hidden_state)+[Ellipsis]]).rvs(size=len(self.observed_indices), random_state=random_state)
 ```
 ## A class implementing a simple Factorial HMM
