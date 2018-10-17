@@ -120,7 +120,7 @@ def GetObservedGivenHidden(self, observed_state, n_step):
         a[tuple(st)] = np.prod(scipy.stats.norm(loc=self.mus[list(st)+[Ellipsis]]).pdf(observed_state))
     return a
 ```
-This returns a multidimensional array `a` such that, `a[h1, h2]` is the PDF `P(x1,x2 | h1, h2)`. In this example, the emission probability is the same at all time steps, but they can be made different by using the `n_step` argument.
+This returns a multidimensional array `a` such that, `a[h1, h2]` is the PDF `P(x1,x2 | h1, h2)`. In this example, the emission probabilities are the same for all time steps, but they can be made different by using the `n_step` argument.
 
 ### Drawing an observation
 Theoretically, once the emission probabilities (the joint PDF of the observations given all possible hidden states) have been specified (as above), we can automatically use the PDF to draw observations given the hidden states. However, this was not implemented, and the user must provide a function to draw observations given a hidden state. This is done by implementing `DrawObservedGivenHidden(self, hidden_state, random_state)`, where `hidden_state` specifies the hidden state and `random_state` is a `np.random.RandomState` instance to be used for random draws to provide reproducibility. The function returns the drawn observed state(s). In our example, for a hidden state `(h1,h2)`, we draw a pair of Normal variables with means `mu(h1,h2,1)` and `mu(h1,h2,2)`.
